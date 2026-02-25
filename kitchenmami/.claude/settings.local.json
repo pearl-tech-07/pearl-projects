@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3:*)",
+      "mcp__browser-tools__takeScreenshot",
+      "Bash(node -c:*)"
+    ]
+  }
+}

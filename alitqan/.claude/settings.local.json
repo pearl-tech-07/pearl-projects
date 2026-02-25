@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(wc:*)",
+      "Bash(node -c:*)",
+      "mcp__sequential-thinking__sequentialthinking"
+    ]
+  }
+}
