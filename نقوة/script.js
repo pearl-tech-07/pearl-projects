@@ -5,6 +5,8 @@
   const CONFIG = {
     selectors: {
       footer: "footer",
+      productCard: "custom-salla-product-card",
+      productCardBottomBtn: ".bottom-add-to-cart .s-button-element",
     },
     placeholders: {
       heroHeight: "700px",
@@ -29,21 +31,23 @@
       heroPhone: "+966557358860",
       bestSellersTitles: ["حامل للقرآن", "مباخر", "سلاسل"],
       bannersHeading: `عندما تصلهم الهدية...
-لن يروا مجرد قطعة عاديه`,
+    لن يروا مجرد قطعة عاديه`,
       bannersBody: `بهدوء سيفتحون العلبة، وتلمع التفاصيل لويبتسموا دون أن يشعروا..
-لأنها رسالة تقول: "اخترتك بعناية".
-قطعة صُنعت خصيصاً لتليق بذوقهم، ومهما مرت السنوات، سيبقى الشعور الأول عند فتحها لا يُنسى.
-من متجر "إيلورا".. نحن لا نُهدي مجرد قطعة، بل نُهدي إحساساً يبقى.`,
+    لأنها رسالة تقول: "اخترتك بعناية".
+    قطعة صُنعت خصيصاً لتليق بذوقهم، ومهما مرت السنوات، سيبقى الشعور الأول عند فتحها لا يُنسى.
+    من متجر "إيلورا".. نحن لا نُهدي مجرد قطعة، بل نُهدي إحساساً يبقى.`,
       ramadanHeading: `سنواتٌ من الحفظ...
-وتكرارٍ لا يُملّ،
-ودموعِ فرحٍ عند آخر آية.`,
+    وتكرارٍ لا يُملّ،
+    ودموعِ فرحٍ عند آخر آية.`,
       ramadanBody: `ولأن حفظ كتاب الله إنجاز لا يُشبه أي إنجاز،
-صنعنا هذه القطعة لتكون تذكارًا يليق بحافظ القرآن.
-حامل أنيق... وفاصل يرافق كل مراجعة،
-وهدية تقول:
-'فخورون بك... وبنور القرآن في صدرك'.
-`,
+    صنعنا هذه القطعة لتكون تذكارًا يليق بحافظ القرآن.
+    حامل أنيق... وفاصل يرافق كل مراجعة،
+    وهدية تقول:
+    'فخورون بك... وبنور القرآن في صدرك'.
+    `,
       cartIconSVG: `<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1.6665 1.6665H3.11651C4.01651 1.6665 4.72484 2.4415 4.64984 3.33317L3.95817 11.6332C3.8415 12.9915 4.9165 14.1582 6.28316 14.1582H15.1582C16.3582 14.1582 17.4082 13.1748 17.4998 11.9832L17.9498 5.73317C18.0498 4.34984 16.9998 3.22483 15.6082 3.22483H4.84984" stroke="white" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.5417 18.3333C14.117 18.3333 14.5833 17.867 14.5833 17.2917C14.5833 16.7164 14.117 16.25 13.5417 16.25C12.9664 16.25 12.5 16.7164 12.5 17.2917C12.5 17.867 12.9664 18.3333 13.5417 18.3333Z" stroke="white" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.87516 18.3333C7.45046 18.3333 7.91683 17.867 7.91683 17.2917C7.91683 16.7164 7.45046 16.25 6.87516 16.25C6.29987 16.25 5.8335 16.7164 5.8335 17.2917C5.8335 17.867 6.29987 18.3333 6.87516 18.3333Z" stroke="white" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 6.6665H17.5" stroke="white" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      productCardCartSVG: `<svg class="nq-cart-icon" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M1.5 1.5H2.8c.82 0 1.48.7 1.41 1.52l-.62 7.58a1.85 1.85 0 0 0 1.85 2h8.42c1.1 0 2.06-.9 2.15-2l.41-5.67c.09-1.25-.89-2.31-2.15-2.31H4.42" stroke="currentColor" stroke-width="1.4" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12.4" cy="17" r=".95" stroke="currentColor" stroke-width="1.4"/><circle cx="6.25" cy="17" r=".95" stroke="currentColor" stroke-width="1.4"/><path d="M6.8 6H16.5" stroke="currentColor" stroke-width="1.4" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      productCardAddLabel: "أضف للسلة",
     },
   };
 
@@ -68,6 +72,7 @@
       ramadanBanner: null,
       categoriesSlider: null,
       tabsProductsSlider: null,
+      productCardMutation: null,
     },
   };
 
@@ -85,13 +90,13 @@
     const placeholder = document.createElement("div");
     placeholder.className = `custom-placeholder ${className}`;
     placeholder.style.cssText = `
-      min-height: ${height};
-      background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
-      background-size: 200% 100%;
-      animation: shimmer 1.5s infinite;
-      border-radius: 8px;
-      margin-bottom: 20px;
-    `;
+          min-height: ${height};
+          background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+          background-size: 200% 100%;
+          animation: shimmer 1.5s infinite;
+          border-radius: 8px;
+          margin-bottom: 20px;
+        `;
     return placeholder;
   }
 
@@ -120,6 +125,72 @@
 
     checkElement();
   }
+
+  /* =============== Product Card ===============*/
+  const ProductCard = {
+    init() {
+      // Process any cards already in the DOM
+      this.processAll();
+
+      // Watch for dynamically inserted cards (tab switches, infinite scroll, etc.)
+      STATE.observers.productCardMutation = new MutationObserver(
+        (mutations) => {
+          let hasNew = false;
+          mutations.forEach((m) => {
+            m.addedNodes.forEach((node) => {
+              if (node.nodeType !== 1) return;
+              if (node.matches && node.matches(CONFIG.selectors.productCard)) {
+                this.processCard(node);
+                hasNew = true;
+              } else if (node.querySelectorAll) {
+                node
+                  .querySelectorAll(CONFIG.selectors.productCard)
+                  .forEach((card) => {
+                    this.processCard(card);
+                    hasNew = true;
+                  });
+              }
+            });
+          });
+        },
+      );
+
+      STATE.observers.productCardMutation.observe(document.body, {
+        childList: true,
+        subtree: true,
+      });
+    },
+
+    processAll() {
+      document
+        .querySelectorAll(CONFIG.selectors.productCard)
+        .forEach((card) => this.processCard(card));
+    },
+
+    processCard(card) {
+      if (card.dataset.nqInit) return;
+      card.dataset.nqInit = "true";
+
+      // Inject cart icon + label into the bottom add-to-cart button
+      const btn = card.querySelector(CONFIG.selectors.productCardBottomBtn);
+      if (btn) {
+        this.upgradeBottomButton(btn);
+      }
+    },
+
+    upgradeBottomButton(btn) {
+      if (btn.dataset.nqCartInit) return;
+      btn.dataset.nqCartInit = "true";
+
+      const textSpan = btn.querySelector(".s-button-text");
+      if (!textSpan) return;
+
+      // Clear existing content (oversized SVG or bare text) and rebuild
+      textSpan.innerHTML =
+        CONFIG.text.productCardCartSVG +
+        `<span>${CONFIG.text.productCardAddLabel}</span>`;
+    },
+  };
 
   /* =============== Testimonials Slider ===============*/
   const Testimonials = {
@@ -307,19 +378,17 @@
 
   /*  ======================== Main Initialization ======================== */
   function initialize() {
-    // Initialize Testimonials Slider
     if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", () => Testimonials.init());
+      document.addEventListener("DOMContentLoaded", boot);
     } else {
-      Testimonials.init();
+      boot();
     }
+  }
 
-    // Initialize Footer Logo
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", () => Footer.init());
-    } else {
-      Footer.init();
-    }
+  function boot() {
+    ProductCard.init();
+    Testimonials.init();
+    Footer.init();
   }
 
   /* ======================== Cleanup on Page Unload ======================== */

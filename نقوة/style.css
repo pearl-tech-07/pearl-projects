@@ -79,6 +79,263 @@ section.s-block.s-block--categories {
 }
 /* ========== End Tabs Section ============*/
 
+/* ================== Start Product Card ===================== */
+
+/* ── Card container ── */
+custom-salla-product-card.s-product-card-entry {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  transition:
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+custom-salla-product-card.s-product-card-entry:hover {
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.13);
+  transform: translateY(-3px);
+}
+
+/* ── Image area: rounded top corners, no bottom radius ── */
+custom-salla-product-card .s-product-card-image {
+  border-radius: 16px 16px 0 0;
+  overflow: hidden;
+}
+
+/* ── Wishlist button: circle, semi-transparent white, top-left in RTL ── */
+custom-salla-product-card
+  .s-product-card-vertical
+  .s-product-card-wishlist-btn {
+  top: 0.6rem;
+  left: 0.6rem;
+  right: auto;
+  opacity: 1;
+}
+
+custom-salla-product-card .s-product-card-wishlist-btn button {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 50% !important;
+  background: rgba(255, 255, 255, 0.82) !important;
+  backdrop-filter: blur(4px);
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  border: none !important;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease !important;
+}
+
+custom-salla-product-card .s-product-card-wishlist-btn button:hover {
+  background: rgba(255, 255, 255, 1) !important;
+  transform: scale(1.1);
+}
+
+custom-salla-product-card .s-product-card-wishlist-btn button i,
+custom-salla-product-card .s-product-card-wishlist-btn button svg {
+  width: 16px !important;
+  height: 16px !important;
+  fill: none !important;
+  stroke: #555 !important;
+  stroke-width: 2 !important;
+  color: #555 !important;
+  font-size: 14px !important;
+}
+
+custom-salla-product-card .s-product-card-wishlist-btn.added button i,
+custom-salla-product-card .s-product-card-wishlist-btn.is-favorited button i,
+custom-salla-product-card .s-product-card-wishlist-btn.added button svg,
+custom-salla-product-card .s-product-card-wishlist-btn.is-favorited button svg {
+  fill: #e74c3c !important;
+  stroke: #e74c3c !important;
+  color: #e74c3c !important;
+}
+
+/* ── Discount / promotion badge: matte gold, pill shape, top-right ── */
+custom-salla-product-card .s-product-badge {
+  padding: 8px 8px 0 0 !important;
+  gap: 4px !important;
+}
+
+custom-salla-product-card .s-product-card-promotion-title {
+  background: #b8965a !important;
+  color: #ffffff !important;
+  font-size: 0.7rem !important;
+  font-weight: 700 !important;
+  padding: 3px 10px !important;
+  border-radius: 20px !important;
+  border-top-left-radius: 20px !important;
+  border-bottom-left-radius: 20px !important;
+  border-top-right-radius: 20px !important;
+  border-bottom-right-radius: 20px !important;
+  white-space: nowrap;
+  line-height: 1.4;
+  font-family: var(--font-main), sans-serif;
+  letter-spacing: 0;
+}
+
+/* ── Content area padding ── */
+custom-salla-product-card .s-product-card-content {
+  padding: 12px 12px 14px !important;
+}
+
+/* ── Product title: solid black, DIN Next, medium weight ── */
+custom-salla-product-card .s-product-card-content-title {
+  margin-bottom: 6px;
+}
+
+custom-salla-product-card .s-product-card-content-title a {
+  font-family: "DINNextLTArabic", var(--font-main), sans-serif !important;
+  font-size: 0.82rem !important;
+  font-weight: 600 !important;
+  color: #1a1a1a !important;
+  line-height: 1.5 !important;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+custom-salla-product-card .s-product-card-content-title a:hover {
+  color: var(--color-primary) !important;
+}
+
+/* ── Price row ── */
+custom-salla-product-card .s-product-card-content-sub {
+  margin-bottom: 10px;
+}
+
+custom-salla-product-card .s-product-card-sale-price {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+}
+
+/* Sale price (current) — dark, prominent */
+custom-salla-product-card .s-product-card-sale-price h4 {
+  font-size: 0.95rem !important;
+  font-weight: 800 !important;
+  color: #1a1a1a !important;
+  font-family: var(--font-main), sans-serif !important;
+}
+
+/* Original price (strikethrough) — muted gray, smaller */
+custom-salla-product-card .s-product-card-sale-price span {
+  font-size: 0.75rem !important;
+  color: #aaa !important;
+  text-decoration: line-through !important;
+  font-weight: 400 !important;
+  font-family: var(--font-main), sans-serif !important;
+}
+
+/* ── SAR icon sizing ── */
+custom-salla-product-card .s-product-card-sale-price .sicon-sar {
+  font-size: 0.7em;
+}
+
+/* ── Bottom add-to-cart: full-width gold pill button ── */
+custom-salla-product-card .bottom-add-to-cart {
+  width: 100%;
+}
+
+/* Override the icon-shape constraints (.s-button-icon forces 40×40 square) */
+custom-salla-product-card .bottom-add-to-cart .s-button-element {
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 38px !important;
+  border-radius: 999px !important;
+  background: #b8965a !important;
+  border: none !important;
+  color: #ffffff !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 16px !important;
+  overflow: visible !important;
+  cursor: pointer !important;
+  transition:
+    background 0.2s ease,
+    box-shadow 0.2s ease !important;
+}
+
+custom-salla-product-card .bottom-add-to-cart .s-button-element:hover {
+  background: #9b7e47 !important;
+  box-shadow: 0 4px 14px rgba(184, 150, 90, 0.45) !important;
+}
+
+/* .s-button-text must be wide enough to show both icon + label */
+custom-salla-product-card .bottom-add-to-cart .s-button-element .s-button-text {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  width: 100% !important;
+  overflow: visible !important;
+  white-space: nowrap;
+  color: #ffffff !important;
+  font-family: var(--font-main), sans-serif !important;
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+}
+
+custom-salla-product-card
+  .bottom-add-to-cart
+  .s-button-element
+  .s-button-text
+  span {
+  color: #ffffff !important;
+}
+
+/* Cart icon — fix theme's fill:currentColor override that fills the outline SVG */
+custom-salla-product-card .bottom-add-to-cart .nq-cart-icon {
+  width: 16px !important;
+  height: 16px !important;
+  fill: none !important;
+  stroke: #ffffff !important;
+  color: #ffffff !important;
+  flex-shrink: 0;
+}
+
+/* Original theme SVG (before JS runs): make it white and visible */
+custom-salla-product-card
+  .bottom-add-to-cart
+  .s-button-text
+  > svg:not(.nq-cart-icon) {
+  width: 20px !important;
+  height: 20px !important;
+  fill: none !important;
+  stroke: #ffffff !important;
+  color: #ffffff !important;
+}
+
+/* ── s-product-card-actions (hover overlay): hide quick-view, keep wishlist clean ── */
+custom-salla-product-card .s-product-card-actions {
+  gap: 6px;
+}
+
+/* ── Mobile: tighter card ── */
+@media (max-width: 640px) {
+  custom-salla-product-card .s-product-card-content {
+    padding: 8px 8px 10px !important;
+  }
+
+  custom-salla-product-card .s-product-card-content-title a {
+    font-size: 0.76rem !important;
+  }
+
+  custom-salla-product-card .bottom-add-to-cart .s-button-element {
+    height: 34px !important;
+    font-size: 0.72rem !important;
+  }
+}
+
+/* ================== End Product Card ===================== */
+
 /* ================== Start Testimonials Section ===================== */
 .s-block--custom-testimonials {
   padding: 56px 0;
@@ -140,10 +397,10 @@ section.s-block.s-block--categories {
 }
 
 /*
-  Inner layout — 2-row column:
-    Row 1 (top):  avatar + name on the RIGHT | stars on the LEFT
-    Row 2 (body): review text spanning full width
-*/
+              Inner layout — 2-row column:
+                Row 1 (top):  avatar + name on the RIGHT | stars on the LEFT
+                Row 2 (body): review text spanning full width
+            */
 .s-block--custom-testimonials .s-reviews-testimonial__inner {
   display: flex;
   flex-direction: column;
@@ -171,11 +428,11 @@ section.s-block.s-block--categories {
 }
 
 /*
-  Top row: name_wrapper fills full width.
-  Avatar (injected clone) + name on the RIGHT.
-  Rating on the LEFT.
-  Achieved with space-between + RTL direction.
-*/
+              Top row: name_wrapper fills full width.
+              Avatar (injected clone) + name on the RIGHT.
+              Rating on the LEFT.
+              Achieved with space-between + RTL direction.
+            */
 .s-block--custom-testimonials .s-reviews-testimonial__name_wrapper {
   display: flex;
   flex-direction: row;
@@ -304,6 +561,11 @@ section.s-block.s-block--categories {
 }
 
 /* Mobile */
+@media (min-width: 1025px) {
+  .store-header.d-shape-3 .inner .header-inner {
+    padding: 8px 40px !important;
+  }
+}
 @media (max-width: 768px) {
   .s-block--custom-testimonials .s-reviews-container {
     padding: 0 52px;
@@ -313,8 +575,7 @@ section.s-block.s-block--categories {
     padding: 28px 24px;
     min-height: auto;
   }
-
-  .s-block--custom-testimonials .s-reviews-testimonial__inner {
+  q .s-block--custom-testimonials .s-reviews-testimonial__inner {
     flex-direction: column;
     align-items: flex-end;
     gap: 20px;
@@ -336,3 +597,166 @@ section.s-block.s-block--categories {
   }
 }
 /* ================== End Testimonials Section ===================== */
+
+/* ================== Start Footer ===================== */
+footer {
+  margin-top: 6rem;
+}
+
+footer
+  .bg-\[var\(--footer-first-section-bg\)\].text-\[var\(--footer-first-section-text-color\)\].p-6.md\:p-10 {
+  background: #282419 !important;
+}
+
+footer
+  .p-6.md\:p-10.bg-\[var\(--footer-second-section-bg\)\].text-\[var\(--footer-second-section-text-color\)\] {
+  background: #282419 !important;
+}
+/* ================== End Footer ===================== */
+
+/* ================== Start Fixed Banner ===================== */
+
+@media (max-width: 767px) {
+  .s-block--fixed-banner .banner--fixed img {
+    content: url("https://res.cloudinary.com/dp3p3jbcg/image/upload/v1772371071/Frame_1984077877_1_cov6iw.png") !important;
+    width: 100% !important;
+    height: auto !important;
+  }
+}
+
+/* ================== End Fixed Banner ===================== */
+
+/* ================== Start Global ===================== */
+.s-product-card-entry .s-product-card-sale-price h4 {
+  font-size: 15px !important;
+}
+
+#featured-products-style2-3-rqYGYO_1 {
+  max-width: 88%;
+  margin: auto;
+}
+
+.products-grid.parallax-content.in-view {
+  grid-template-columns: repeat(4, 1fr) !important;
+  gap: 20px 42px !important;
+}
+
+.products-grid.parallax-content.in-view {
+  gap: 15px;
+}
+
+section.s-block.container .s-block__title a,
+.s-reviews-header-wrapper a {
+  display: none !important;
+}
+
+section.s-block.container {
+  margin: 45px auto;
+  max-width: 88%;
+}
+
+.s-block__title .right-side,
+.s-reviews-header-wrapper a {
+  margin: auto;
+}
+
+.s-block__title .right-side h2,
+.s-reviews-header-wrapper h1 {
+  font-size: 1.7rem !important;
+  color: #655a3f;
+}
+
+.s-reviews-header-wrapper h1 {
+  margin: 20px auto;
+}
+
+section#slider-with-bg-image-11 swiper-slide {
+  border-radius: 20px !important;
+  overflow: hidden !important;
+}
+
+section#slider-with-bg-image-11 h2 {
+  font-size: 2.4rem !important;
+  color: #655a3f;
+  font-weight: 800 !important ;
+}
+
+@media (max-width: 600px) {
+  .min-h-\[24em\] {
+    min-height: 13em;
+  }
+
+  section#slider-with-bg-image-11 h2 {
+    font-size: 1.7rem !important;
+  }
+
+  #featured-products-style2-3-rqYGYO_1 {
+    max-width: 100%;
+  }
+
+  .products-grid.parallax-content.in-view {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 20px 12px !important;
+  }
+
+  .s-block__title .right-side,
+  .s-reviews-header-wrapper a {
+    margin: auto;
+    text-align: center;
+  }
+
+  .s-block__title .right-side:where([dir="rtl"], [dir="rtl"] *) {
+    padding-left: 0 !important;
+  }
+
+  .s-block__title .right-side h2,
+  .s-reviews-header-wrapper h1 {
+    font-size: 1.4rem !important;
+    margin-bottom: 10px;
+    color: #655a3f;
+    text-align: center;
+  }
+
+  footer .text-4xl {
+    font-size: 1.25rem !important;
+    text-align: center !important;
+  }
+
+  .floating-wpp-button {
+    width: 60px !important;
+    height: 60px !important;
+  }
+
+  .s-block--categories .swiper-wrapper {
+    justify-content: space-around !important;
+  }
+
+  section.s-block.container {
+    max-width: 100% !important;
+  }
+
+  .promotion-title {
+    border-radius: 17px;
+  }
+
+  .product-single .text-3xl {
+    font-size: 1.275rem;
+  }
+
+  .s-product-card-promotion-title.\!static {
+    font-size: 7px !important;
+  }
+
+  .product-main-content .first-product-price h4 {
+    font-size: 1.3rem;
+  }
+
+  .product-main-content .total-price {
+    font-size: 1.3rem;
+  }
+
+  .product-main-content .total-price {
+    font-size: 1.92rem;
+  }
+}
+/* ================== End Global ===================== */
